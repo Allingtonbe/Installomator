@@ -49,6 +49,7 @@ jetbrainspycharm
 jre8
 keka
 lastpass
+leexi
 logitechoptionsplus
 lucidlink
 maxonapp

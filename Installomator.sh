@@ -363,7 +363,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10.4"
-VERSIONDATE="2026-12-03"
+VERSIONDATE="2026-12-04"
 
 # MARK: Functions
 
@@ -2131,8 +2131,9 @@ lastpass)
 leexi)
     name="Leexi"
     type="dmg"
-    downloadURL="https://download.leexi.ai/desktop-releases/Leexi-Mac-latest.dmg"
-    appNewVersion=$(curl -fsL "https://download.leexi.ai/desktop-releases/latest-mac.yml" | awk '/^version:/ { print $2; exit }')
+    leexiReleaseInfo=$(curl -fsL "https://download.leexi.ai/desktop-releases/latest-mac.yml")
+    appNewVersion=$(echo "$leexiReleaseInfo" | awk -F': ' '/^version:/ { print $2; exit }')
+    downloadURL="https://download.leexi.ai/desktop-releases/$(echo "$leexiReleaseInfo" | awk -F': ' '/^[[:space:]]+- url: .*\.dmg$/ { print $2; exit }')"
     expectedTeamID="STC2S2H6T4"
     ;;
 logitechoptionsplus)

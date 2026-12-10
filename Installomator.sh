@@ -363,7 +363,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.10.4"
-VERSIONDATE="2026-12-08"
+VERSIONDATE="2026-12-10"
 
 # MARK: Functions
 
@@ -1663,6 +1663,7 @@ adobereaderdc-update)
       versions=( $( curl -s https://www.adobe.com/devnet-docs/acrobatetk/tools/ReleaseNotesDC/index.html | grep -Eo "[0-9]+\.[0-9]+\.[0-9]+"| head -n 30) )
       local version
       for version in $versions; do
+        appNewVersion="${version}"
         version="${version//.}"
         printlog "trying version: $version" INFO
         local httpstatus=$(curl -X HEAD -s "https://ardownload2.adobe.com/pub/adobe/reader/mac/AcrobatDC/${version}/AcroRdrDC_${version}_MUI.dmg" --write-out "%{http_code}")

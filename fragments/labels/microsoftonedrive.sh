@@ -1,7 +1,8 @@
 microsoftonedrive)
     name="OneDrive"
     type="pkg"
-    downloadURL=$(curl -fsL https://raw.githubusercontent.com/cocopuff2u/MOFA/refs/heads/main/latest_raw_files/macos_standalone_onedrive_all.xml | grep full_update_download | head -1 | grep -o https://oneclient.sfx.ms/Mac/Installers/\[0-9.]\*/universal/OneDrive.pkg)
-    appNewVersion=$(print $downloadURL | grep -o '[0-9.]\{5,\}' | cut -d "." -f 1-3)
+    onedriveFeedData=$(curl -fsL "https://g.live.com/0USSDMC_W5T/MacODSUProduction")
+    downloadURL=$(xmllint --xpath 'string(//array/dict[1]/key[text()="UniversalPkgBinaryURL"]/following-sibling::string[1])' - <<< "$onedriveFeedData" 2>/dev/null)
+    appNewVersion=$(xmllint --xpath 'string(//array/dict[1]/key[text()="CFBundleShortVersionString"]/following-sibling::string[1])' - <<< "$onedriveFeedData" 2>/dev/null)
     expectedTeamID="UBF8T346G9"
     ;;
